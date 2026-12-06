@@ -1,64 +1,90 @@
-\# Bus Ticket Booking System
+&#x20;ViewTicketBooking
 
 
 
-\## Project Information
-
-\- \*\*Course:\*\* IT-OOPROG21
-
-\- \*\*Section:\*\* 2E
-
-\- \*\*Project:\*\* Ticket Booking System
-
-\- \*\*Business:\*\* Provincial Bus Ticket Booking
+&#x20;Ubec Mountain View Park
 
 
 
-\## Members
-
-1\. Nino Gellica
-
-2\. Clifford Rebleza
+ViewTicketBooking is a Java console-based seat reservation system for Ubec Mountain View Park. It allows customers to view available seats, choose their preferred mountain view, reserve a seat, and manage their booking.
 
 
 
-\## Project Description
-
-A Java console-based application that allows passengers to view available bus seats, book tickets, and receive a booking summary.
+&#x20;Project Information
 
 
 
-\## Bus Information
+\- Project Name: ViewTicketBooking
 
-\- \*\*Bus Number:\*\* BUS-001
+\- Location: Ubec Mountain View Park
 
-\- \*\*Route:\*\* Cebu City → Davao City
+\- Course: IT-OOPROG21
 
-\- \*\*Available Seats:\*\* 12
+\- Section: 2E
 
-\- \*\*Regular Seat:\*\* ₱500
+\- Programming Language: Java
 
-\- \*\*VIP Seat:\*\* ₱800
-
-
-
-\## Main Features
-
-1\. View available seats.
-
-2\. Select and book seats.
-
-3\. Prevent booking of occupied seats.
-
-4\. Calculate total ticket prices.
-
-5\. Display a booking summary.
+\- Application Type: Console-Based Application
 
 
 
-\## OOP Concepts
+&#x20;Group Members
 
-\- Classes and Constructors
+
+
+\- Nino Gellica
+
+\- Clifford Rebleza
+
+
+
+&#x20;Seat Categories and Prices
+
+
+
+| Seat Category | Seat Numbers | Price |
+
+|---|---|---|
+
+| Front View | F1–F10 | PHP 500 |
+
+| Middle View | M1–M10 | PHP 350 |
+
+| Back View | B1–B10 | PHP 200 |
+
+
+
+Total Seats: 30
+
+
+
+&#x20;Main Features
+
+
+
+\- View all available seats.
+
+\- View seat categories and prices.
+
+\- Book one seat per transaction.
+
+\- Enter customer information.
+
+\- Prevent duplicate seat reservations.
+
+\- Cancel an existing booking.
+
+\- View booking details using the booking reference number and customer name.
+
+\- Generate a booking receipt.
+
+\- Automatically generate unique booking reference numbers.
+
+
+
+&#x20;Object-Oriented Programming Concepts
+
+
 
 \- Encapsulation
 
@@ -72,9 +98,13 @@ A Java console-based application that allows passengers to view available bus se
 
 
 
-\## Technologies
+&#x20;Technologies Used
+
+
 
 \- Java
+
+\- jGRASP
 
 \- Git
 
@@ -82,7 +112,21 @@ A Java console-based application that allows passengers to view available bus se
 
 
 
-\## Run Instructions
+&#x20;How to Run
 
-Compile the Java files and run the BookingApp class.
+
+
+1\. Open the project in jGRASP.
+
+2\. Compile the Java source files.
+
+3\. Run the ViewTicketBooking main class.
+
+
+
+&#x20;Project Members' Contributions
+
+
+
+Contributions will be updated as development progresses.
 
