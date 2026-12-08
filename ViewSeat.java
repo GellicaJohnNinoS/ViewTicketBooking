@@ -1,6 +1,5 @@
 
 public abstract class ViewSeat implements Bookable {
-
     private String seatNumber;
     private String customerName;
     private String bookingReference;

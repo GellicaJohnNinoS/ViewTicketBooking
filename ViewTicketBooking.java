@@ -1,0 +1,211 @@
+
+import java.util.Scanner;
+
+public class ViewTicketBooking {
+
+    private static ViewSeat[] seats = new ViewSeat[30];
+    private static int nextReferenceNumber = 1;
+    private static Scanner input = new Scanner(System.in);
+
+    public static void main(String[] args) {
+
+        initializeSeats();
+
+        int choice;
+
+        do {
+            System.out.println("\n================================");
+            System.out.println("     UBEC MOUNTAIN VIEW PARK");
+            System.out.println("       TICKET BOOKING");
+            System.out.println("================================");
+            System.out.println("1. View Available Seats");
+            System.out.println("2. Book a Seat");
+            System.out.println("3. View My Booking");
+            System.out.println("4. Cancel Booking");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+
+            try {
+                choice = Integer.parseInt(input.nextLine());
+            } catch (NumberFormatException e) {
+                choice = 0;
+            }
+
+            switch (choice) {
+                case 1:
+                    displaySeats();
+                    break;
+
+                case 2:
+                    bookSeat();
+                    break;
+
+                case 3:
+                    viewBooking();
+                    break;
+
+                case 4:
+                    cancelBooking();
+                    break;
+
+                case 5:
+                    System.out.println("Thank you for visiting Ubec Mountain View Park!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+
+        } while (choice != 5);
+    }
+
+    private static void initializeSeats() {
+
+        int index = 0;
+
+        for (int i = 1; i <= 10; i++) {
+            seats[index++] = new FrontViewSeat("F" + i);
+        }
+
+        for (int i = 1; i <= 10; i++) {
+            seats[index++] = new MiddleViewSeat("M" + i);
+        }
+
+        for (int i = 1; i <= 10; i++) {
+            seats[index++] = new BackViewSeat("B" + i);
+        }
+    }
+
+    private static void displaySeats() {
+
+        System.out.println("\n========== SEAT LIST ==========");
+
+        for (ViewSeat seat : seats) {
+            seat.displayInfo();
+        }
+    }
+
+    private static void bookSeat() {
+
+        System.out.println("\n========== BOOK A SEAT ==========");
+
+        System.out.print("Enter your name: ");
+        String name = input.nextLine().trim();
+
+        if (name.isEmpty()) {
+            System.out.println("Name cannot be empty.");
+            return;
+        }
+
+        displaySeats();
+
+        System.out.print("\nEnter your preferred seat number: ");
+        String seatNumber = input.nextLine().trim();
+
+        ViewSeat selectedSeat = findSeat(seatNumber);
+
+        if (selectedSeat == null) {
+            System.out.println("Seat does not exist.");
+            return;
+        }
+
+        String reference = String.format(
+            "UBEC-%03d", nextReferenceNumber
+        );
+
+        Bookable booking = selectedSeat;
+
+        if (booking.book(name, reference)) {
+
+            nextReferenceNumber++;
+
+            System.out.println("\n========== BOOKING RECEIPT ==========");
+            System.out.println("Booking Successful!");
+            System.out.println("Customer Name: " + name);
+            System.out.println("Booking Reference: " + reference);
+            System.out.println("Seat Number: " + selectedSeat.getSeatNumber());
+            System.out.println("View Type: " + selectedSeat.getViewType());
+            System.out.println("Total Price: PHP " + selectedSeat.getPrice());
+            System.out.println("=====================================");
+        } else {
+            System.out.println("Sorry, this seat is already booked.");
+        }
+    }
+
+    private static void viewBooking() {
+
+        System.out.println("\n========== VIEW MY BOOKING ==========");
+
+        System.out.print("Enter your name: ");
+        String name = input.nextLine().trim();
+
+        System.out.print("Enter booking reference: ");
+        String reference = input.nextLine().trim();
+
+        ViewSeat seat = findBooking(name, reference);
+
+        if (seat == null) {
+            System.out.println("No matching booking found.");
+            return;
+        }
+
+        System.out.println("\n========== BOOKING DETAILS ==========");
+        System.out.println("Customer Name: " + seat.getCustomerName());
+        System.out.println("Booking Reference: " + seat.getBookingReference());
+        System.out.println("Seat Number: " + seat.getSeatNumber());
+        System.out.println("View Type: " + seat.getViewType());
+        System.out.println("Price: PHP " + seat.getPrice());
+        System.out.println("Status: Booked");
+    }
+
+    private static void cancelBooking() {
+
+        System.out.println("\n========== CANCEL BOOKING ==========");
+
+        System.out.print("Enter your name: ");
+        String name = input.nextLine().trim();
+
+        System.out.print("Enter booking reference: ");
+        String reference = input.nextLine().trim();
+
+        ViewSeat seat = findBooking(name, reference);
+
+        if (seat == null) {
+            System.out.println("No matching booking found.");
+            return;
+        }
+
+        Bookable booking = seat;
+
+        if (booking.cancel(name, reference)) {
+            System.out.println("Booking cancelled successfully.");
+        } else {
+            System.out.println("Unable to cancel booking.");
+        }
+    }
+
+    private static ViewSeat findSeat(String seatNumber) {
+
+        for (ViewSeat seat : seats) {
+            if (seat.getSeatNumber().equalsIgnoreCase(seatNumber)) {
+                return seat;
+            }
+        }
+
+        return null;
+    }
+
+    private static ViewSeat findBooking(String name, String reference) {
+
+        for (ViewSeat seat : seats) {
+
+            if (seat.isBooked()
+                    && seat.getCustomerName().equalsIgnoreCase(name)
+                    && seat.getBookingReference().equals(reference)) {
+                return seat;
+            }
+        }
+
+        return null;
+    }
+}
