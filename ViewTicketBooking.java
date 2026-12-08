@@ -125,7 +125,7 @@ public class ViewTicketBooking {
             System.out.println("Booking Reference: " + reference);
             System.out.println("Seat Number: " + selectedSeat.getSeatNumber());
             System.out.println("View Type: " + selectedSeat.getViewType());
-            System.out.println("Total Price: PHP " + selectedSeat.getPrice());
+            System.out.println("Total Price: PHP " + calculateTotal(selectedSeat));
             System.out.println("=====================================");
         } else {
             System.out.println("Sorry, this seat is already booked.");
@@ -184,6 +184,9 @@ public class ViewTicketBooking {
         }
     }
 
+      private static double calculateTotal(ViewSeat seat) {
+      return seat.getPrice();
+}
     private static ViewSeat findSeat(String seatNumber) {
 
         for (ViewSeat seat : seats) {
