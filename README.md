@@ -6,7 +6,7 @@
 
 
 
-ViewTicketBooking is a Java console-based seat reservation system for Ubec Mountain View Park. It allows customers to view available seats, choose their preferred mountain view, reserve a seat, and manage their booking.
+ViewTicketBooking is a Java console-based seat reservation system for Ubec Mountain View Park. It allows customers to view available seats, choose their preferred mountain view, reserve a seat, view their booking details, and cancel their reservations.
 
 
 
@@ -33,8 +33,6 @@ ViewTicketBooking is a Java console-based seat reservation system for Ubec Mount
 
 
 \- Nino Gellica
-
-\- Clifford Rebleza
 
 
 
@@ -124,9 +122,17 @@ Total Seats: 30
 
 
 
-&#x20;Project Members' Contributions
+&#x20;Project Contributions
 
 
 
-Contributions will be updated as development progresses.
+Developed and maintained by Nino Gellica.
+
+
+
+&#x20;Project Repository
+
+
+
+https://github.com/GellicaJohnNinoS/ViewTicketBooking
 
