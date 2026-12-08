@@ -101,6 +101,11 @@ public class ViewTicketBooking {
 
         System.out.print("\nEnter your preferred seat number: ");
         String seatNumber = input.nextLine().trim();
+        
+        if (seatNumber.isEmpty()) {
+         System.out.println("Seat number cannot be empty.");
+         return;
+         }
 
         ViewSeat selectedSeat = findSeat(seatNumber);
 
@@ -139,8 +144,18 @@ public class ViewTicketBooking {
         System.out.print("Enter your name: ");
         String name = input.nextLine().trim();
 
-        System.out.print("Enter booking reference: ");
-        String reference = input.nextLine().trim();
+         if (name.isEmpty()) {
+         System.out.println("Name cannot be empty.");
+         return;
+         }
+
+         System.out.print("Enter booking reference: ");
+         String reference = input.nextLine().trim();
+
+         if (reference.isEmpty()) {
+         System.out.println("Booking reference cannot be empty.");
+         return;
+         }
 
         ViewSeat seat = findBooking(name, reference);
 
@@ -163,19 +178,29 @@ public class ViewTicketBooking {
         System.out.println("\n========== CANCEL BOOKING ==========");
 
         System.out.print("Enter your name: ");
-        String name = input.nextLine().trim();
+         String name = input.nextLine().trim();
 
-        System.out.print("Enter booking reference: ");
-        String reference = input.nextLine().trim();
+      if (name.isEmpty()) {
+      System.out.println("Name cannot be empty.");
+      return;
+      }
 
+      System.out.print("Enter booking reference: ");
+      String reference = input.nextLine().trim();
+
+      if (reference.isEmpty()) {
+       System.out.println("Booking reference cannot be empty.");
+       return;
+       }
+   
         ViewSeat seat = findBooking(name, reference);
 
-        if (seat == null) {
-            System.out.println("No matching booking found.");
+         if (seat == null) {
+          System.out.println("No matching booking found.");
             return;
-        }
+         }
 
-        Bookable booking = seat;
+         Bookable booking = seat;
 
         if (booking.cancel(name, reference)) {
             System.out.println("Booking cancelled successfully.");
