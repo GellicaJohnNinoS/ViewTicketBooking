@@ -130,7 +130,8 @@ public class ViewTicketBooking {
             System.out.println("Booking Reference: " + reference);
             System.out.println("Seat Number: " + selectedSeat.getSeatNumber());
             System.out.println("View Type: " + selectedSeat.getViewType());
-            System.out.println("Total Price: PHP " + calculateTotal(selectedSeat));
+            System.out.printf("Total Price: PHP %.2f%n", calculateTotal(selectedSeat));
+            System.out.println("Booking Status: Confirmed");
             System.out.println("=====================================");
         } else {
             System.out.println("Sorry, this seat is already booked.");
@@ -165,12 +166,13 @@ public class ViewTicketBooking {
         }
 
         System.out.println("\n========== BOOKING DETAILS ==========");
-        System.out.println("Customer Name: " + seat.getCustomerName());
-        System.out.println("Booking Reference: " + seat.getBookingReference());
-        System.out.println("Seat Number: " + seat.getSeatNumber());
-        System.out.println("View Type: " + seat.getViewType());
-        System.out.println("Price: PHP " + seat.getPrice());
-        System.out.println("Status: Booked");
+         System.out.println("Customer Name: " + seat.getCustomerName());
+         System.out.println("Booking Reference: " + seat.getBookingReference());
+         System.out.println("Seat Number: " + seat.getSeatNumber());
+         System.out.println("View Type: " + seat.getViewType());
+         System.out.printf("Total Price: PHP %.2f%n", calculateTotal(seat));
+         System.out.println("Booking Status: Confirmed");
+         System.out.println("=====================================");
     }
 
     private static void cancelBooking() {
