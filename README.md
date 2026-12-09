@@ -1,16 +1,16 @@
-&#x20;ViewTicketBooking
+\# ViewTicketBooking
 
 
 
-&#x20;Ubec Mountain View Park
+\## Ubec Mountain View Park
 
 
 
-ViewTicketBooking is a Java console-based seat reservation system for Ubec Mountain View Park. It allows customers to view available seats, choose their preferred mountain view, reserve a seat, view their booking details, and cancel their reservations.
+ViewTicketBooking is a Java console-based seat reservation system for Ubec Mountain View Park. It allows customers to view available seats, choose their preferred mountain view, book multiple seats in one transaction, view their booking details, and cancel their reservations.
 
 
 
-&#x20;Project Information
+\## Project Information
 
 
 
@@ -28,15 +28,17 @@ ViewTicketBooking is a Java console-based seat reservation system for Ubec Mount
 
 
 
-&#x20;Group Members
+\## Group Members
 
 
 
 \- Nino Gellica
 
+\- Clifford Rebleza
 
 
-&#x20;Seat Categories and Prices
+
+\## Seat Categories and Prices
 
 
 
@@ -56,7 +58,7 @@ Total Seats: 30
 
 
 
-&#x20;Main Features
+\## Main Features
 
 
 
@@ -64,23 +66,27 @@ Total Seats: 30
 
 \- View seat categories and prices.
 
-\- Book one seat per transaction.
+\- Book multiple seats in one transaction.
 
 \- Enter customer information.
 
 \- Prevent duplicate seat reservations.
 
-\- Cancel an existing booking.
+\- Prevent booking seats that are already reserved.
+
+\- Cancel all seats under a booking reference.
 
 \- View booking details using the booking reference number and customer name.
 
-\- Generate a booking receipt.
+\- Generate a booking receipt with the total price.
 
 \- Automatically generate unique booking reference numbers.
 
+\- Return to the main menu using the BACK option during name input.
 
 
-&#x20;Object-Oriented Programming Concepts
+
+\## Object-Oriented Programming Concepts
 
 
 
@@ -96,7 +102,7 @@ Total Seats: 30
 
 
 
-&#x20;Technologies Used
+\## Technologies Used
 
 
 
@@ -110,7 +116,7 @@ Total Seats: 30
 
 
 
-&#x20;How to Run
+\## How to Run
 
 
 
@@ -122,15 +128,15 @@ Total Seats: 30
 
 
 
-&#x20;Project Contributions
+\## Project Contributions
 
 
 
-Developed and maintained by Nino Gellica.
+Developed and maintained by Nino Gellica and Clifford Rebleza.
 
 
 
-&#x20;Project Repository
+\## Project Repository
 
 
 
