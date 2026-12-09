@@ -115,17 +115,22 @@ public class ViewTicketBooking {
         String name;
 
         while (true) {
-            System.out.print("Enter your name: ");
-            name = input.nextLine().trim();
+         System.out.print("Enter your name (or type BACK to return): ");
+         name = input.nextLine().trim();
 
-            if (name.isEmpty()) {
-                System.out.println("Name cannot be empty. Please try again.");
-            } else if (!name.matches("[a-zA-Z ]+")) {
-                System.out.println("Invalid name. Please enter letters only.");
-            } else {
-                break;
-            }
-        }
+        if (name.equalsIgnoreCase("BACK")) {
+        System.out.println("Returning to main menu...");
+        return;
+         }
+
+         if (name.isEmpty()) {
+             System.out.println("Name cannot be empty. Please enter your name.");
+         } else if (!name.matches("[a-zA-Z ]+")) {
+             System.out.println("Invalid name. Please enter letters only.");
+         } else {
+        break;
+    }
+}
 
         displaySeats();
 
