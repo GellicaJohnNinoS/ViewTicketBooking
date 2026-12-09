@@ -167,6 +167,10 @@ public class ViewTicketBooking {
             System.out.printf("Total Price: PHP %.2f%n", calculateTotal(selectedSeat));
             System.out.println("Booking Status: Confirmed");
             System.out.println("=====================================");
+            
+            System.out.print("\nPress Enter to return to the main menu...");
+            input.nextLine();
+
         } else {
             System.out.println("Sorry, this seat is already booked.");
         }
@@ -244,16 +248,18 @@ public class ViewTicketBooking {
          Bookable booking = seat;
 
         if (booking.cancel(name, reference)) {
-            System.out.println("Booking cancelled successfully.");
+        System.out.println("Booking cancelled successfully.");
         } else {
-            System.out.println("Unable to cancel booking.");
+        System.out.println("Unable to cancel booking.");
         }
-    }
 
+        System.out.print("\nPress Enter to return to the main menu...");
+        input.nextLine();
+        }
       private static double calculateTotal(ViewSeat seat) {
       return seat.getPrice();
-}
-    private static ViewSeat findSeat(String seatNumber) {
+        }
+      private static ViewSeat findSeat(String seatNumber) {
 
         for (ViewSeat seat : seats) {
             if (seat.getSeatNumber().equalsIgnoreCase(seatNumber)) {
