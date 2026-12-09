@@ -132,20 +132,29 @@ public class ViewTicketBooking {
 
         displaySeats();
 
-        System.out.print("\nEnter your preferred seat number: ");
-        String seatNumber = input.nextLine().trim();
-        
-        if (seatNumber.isEmpty()) {
-         System.out.println("Seat number cannot be empty.");
-         return;
-         }
+        ViewSeat selectedSeat = null;
 
-        ViewSeat selectedSeat = findSeat(seatNumber);
+        while (selectedSeat == null) {
 
-        if (selectedSeat == null) {
-            System.out.println("Seat does not exist.");
-            return;
-        }
+    System.out.print("\nEnter your preferred seat number (or type MENU to return): ");
+    String seatNumber = input.nextLine().trim();
+
+    if (seatNumber.equalsIgnoreCase("MENU")) {
+        System.out.println("Returning to main menu...");
+        return;
+    }
+
+    if (seatNumber.isEmpty()) {
+        System.out.println("Seat number cannot be empty. Please try again.");
+        continue;
+    }
+
+    selectedSeat = findSeat(seatNumber);
+
+    if (selectedSeat == null) {
+        System.out.println("Seat does not exist. Please enter a correct seat number.");
+    }
+}
 
         System.out.println("\n========== BOOKING CONFIRMATION ==========");
         System.out.println("Customer Name: " + name);
