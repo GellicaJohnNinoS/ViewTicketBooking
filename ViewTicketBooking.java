@@ -147,13 +147,39 @@ public class ViewTicketBooking {
             return;
         }
 
-        String reference = String.format(
-            "UBEC-%03d", nextReferenceNumber
-        );
+        System.out.println("\n========== BOOKING CONFIRMATION ==========");
+        System.out.println("Customer Name: " + name);
+        System.out.println("Seat Number: " + selectedSeat.getSeatNumber());
+        System.out.println("View Type: " + selectedSeat.getViewType());
+        System.out.printf("Total Price: PHP %.2f%n", calculateTotal(selectedSeat));
+        System.out.println("==========================================");
 
-        Bookable booking = selectedSeat;
+        System.out.print("Confirm booking? (Yes/No): ");
+        String confirmation = input.nextLine().trim();
 
-        if (booking.book(name, reference)) {
+        if (confirmation.equalsIgnoreCase("No")) {
+        System.out.println("Booking cancelled. No seat was reserved.");
+
+        System.out.print("\nPress Enter to return to the main menu...");
+        input.nextLine();
+        return;
+         }
+
+        if (!confirmation.equalsIgnoreCase("Yes")) {
+         System.out.println("Invalid input. Please enter Yes or No.");
+
+         System.out.print("\nPress Enter to return to the main menu...");
+         input.nextLine();
+         return;
+         }
+
+         String reference = String.format(
+         "UBEC-%03d", nextReferenceNumber
+         );
+
+         Bookable booking = selectedSeat;
+
+         if (booking.book(name, reference)) {
 
             nextReferenceNumber++;
 
