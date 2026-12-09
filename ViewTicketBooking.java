@@ -33,8 +33,10 @@ public class ViewTicketBooking {
 
             switch (choice) {
                 case 1:
-                    displaySeats();
-                    break;
+                  displaySeats();
+                  System.out.print("\nPress Enter to return to the main menu...");
+                  input.nextLine();
+                  break;
 
                 case 2:
                     bookSeat();
@@ -78,11 +80,33 @@ public class ViewTicketBooking {
 
     private static void displaySeats() {
 
-        System.out.println("\n========== SEAT LIST ==========");
+    System.out.println("\n============================== SEAT LIST ==============================");
+    System.out.printf("%-43s %-43s %s%n", "FRONT VIEW", "MIDDLE VIEW", "BACK VIEW");
+    System.out.println("------------------------------------------------------------------------");
 
-        for (ViewSeat seat : seats) {
-            seat.displayInfo();
-        }
+    for (int i = 0; i < 10; i++) {
+
+        ViewSeat front = seats[i];
+        ViewSeat middle = seats[i + 10];
+        ViewSeat back = seats[i + 20];
+
+        System.out.printf("%-43s %-43s %s%n",
+            formatSeat(front),
+            formatSeat(middle),
+            formatSeat(back)
+        );
+    }
+}
+
+
+      private static String formatSeat(ViewSeat seat) {
+
+    String status = seat.isBooked() ? "Booked" : "Available";
+
+    return seat.getSeatNumber() + " | "
+        + seat.getViewType() + " | PHP "
+        + String.format("%.1f", seat.getPrice())
+        + " | " + status;
     }
 
     private static void bookSeat() {
