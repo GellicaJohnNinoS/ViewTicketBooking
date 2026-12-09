@@ -199,8 +199,12 @@ public class ViewTicketBooking {
         ViewSeat seat = findBooking(name, reference);
 
         if (seat == null) {
-            System.out.println("No matching booking found.");
-            return;
+        System.out.println("No matching booking found.");
+
+        System.out.print("\nPress Enter to return to the main menu...");
+        input.nextLine();
+
+        return;
         }
 
         System.out.println("\n========== BOOKING DETAILS ==========");
@@ -211,7 +215,10 @@ public class ViewTicketBooking {
          System.out.printf("Total Price: PHP %.2f%n", calculateTotal(seat));
          System.out.println("Booking Status: Confirmed");
          System.out.println("=====================================");
-    }
+         
+         System.out.print("\nPress Enter to return to the main menu...");
+         input.nextLine();
+         }
 
     private static void cancelBooking() {
 
