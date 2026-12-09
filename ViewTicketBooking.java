@@ -91,6 +91,16 @@ public class ViewTicketBooking {
 
         System.out.print("Enter your name: ");
         String name = input.nextLine().trim();
+        
+        if (name.isEmpty()) {
+        System.out.println("Name cannot be empty.");
+        return;
+        }
+
+        if (!name.matches("[a-zA-Z ]+")) {
+        System.out.println("Invalid name. Please enter letters only.");
+        return;
+        }
 
         if (name.isEmpty()) {
             System.out.println("Name cannot be empty.");
@@ -183,9 +193,14 @@ public class ViewTicketBooking {
          String name = input.nextLine().trim();
 
       if (name.isEmpty()) {
-      System.out.println("Name cannot be empty.");
-      return;
-      }
+    System.out.println("Name cannot be empty.");
+    return;
+    }
+
+      if (!name.matches("[a-zA-Z ]+")) {
+    System.out.println("Invalid name. Please enter letters only.");
+    return;
+    }
 
       System.out.print("Enter booking reference: ");
       String reference = input.nextLine().trim();
