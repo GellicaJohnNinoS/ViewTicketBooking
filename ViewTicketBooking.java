@@ -126,7 +126,7 @@ public class ViewTicketBooking {
          if (name.isEmpty()) {
              System.out.println("Name cannot be empty. Please enter your name.");
          } else if (!name.matches("[a-zA-Z ]+")) {
-             System.out.println("Invalid name. Please enter letters only.");
+         System.out.println("Invalid name. Please enter letters only.");
          } else {
         break;
     }
@@ -229,14 +229,16 @@ public class ViewTicketBooking {
         String reference = String.format("UBEC-%03d", nextReferenceNumber);
         int bookedCount = 0;
 
-        for (int i = 0; i < count; i++) {
+         for (int i = 0; i < count; i++) {
 
-            if (selectedSeats[i].book(name, reference)) {
-                bookedCount++;
-            } else {
-                break;
-            }
-        }
+            Bookable booking = selectedSeats[i];
+
+            if (booking.book(name, reference)) {
+            bookedCount++;
+         } else {
+           break;
+         }
+      }
 
         if (bookedCount != count) {
 
